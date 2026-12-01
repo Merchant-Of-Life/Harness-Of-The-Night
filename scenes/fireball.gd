@@ -7,6 +7,8 @@ var damage: float = 1.0
 var direction: Vector2 = Vector2.RIGHT
 var pierce_count: int = 0
 var is_crescendo: bool = false
+var has_burn: bool = false
+var has_curse: bool = false
 var hit_enemies: Array[Node2D] = []
 
 func _physics_process(delta: float) -> void:
@@ -17,6 +19,10 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	hit_enemies.append(body)
 	body.take_damage(damage)
+	if has_burn and body.has_method("apply_burn"):
+		body.apply_burn(3.0, 2.5)
+	if has_curse and body.has_method("apply_curse"):
+		body.apply_curse(1.25, 3.0)
 	if is_crescendo:
 		is_crescendo = false
 		explode_around(body)

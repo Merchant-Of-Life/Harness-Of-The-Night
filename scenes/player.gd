@@ -28,6 +28,10 @@ var damage_multiplier: float = 1.0
 var projectile_speed_multiplier: float = 1.0
 var bonus_pierce: int = 0
 var has_crescendo: bool = false
+var has_burn: bool = false
+var has_curse: bool = false
+var enemy_spawn_multiplier: float = 1.0
+var enemy_speed_multiplier: float = 1.0
 var pending_level_ups: int = 0
 
 var is_invulnerable: bool = false
@@ -140,6 +144,8 @@ func spawn_fireball(shot_direction: Vector2, is_crescendo_shot: bool) -> void:
 	projectile.pierce_count = bonus_pierce
 	projectile.is_crescendo = is_crescendo_shot
 	var shot_damage: float = calculate_shot_damage()
+	projectile.has_burn = has_burn
+	projectile.has_curse = has_curse
 	if is_crescendo_shot:
 		shot_damage *= 2.5
 		projectile.scale *= 1.35
@@ -207,6 +213,16 @@ func apply_skill(skill_id: String) -> void:
 		"crescendo":
 			has_crescendo = true
 			reduce_max_charges(2)
+		"ashen_brand":
+			has_burn = true
+			damage_multiplier *= 0.75
+		"hexed_sigil":
+			has_curse = true
+			projectile_speed_multiplier *= 0.80
+		"abyssal_lure":
+			xp_multiplier *= 1.30
+			enemy_spawn_multiplier *= 1.20
+			enemy_speed_multiplier *= 1.15
 			
 func heal_and_increase_max_hp(amount: int) -> void:
 	max_hp += amount

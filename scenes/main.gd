@@ -34,6 +34,7 @@ var placed_obstacles: Array[Vector2i] = []
 var elapsed_seconds: int = 0
 var remaining_seconds: int = 600
 var reaper_wave_counter: int = 0
+var bat_spawn_accumulator: float = 0.0
 var has_survived: bool = false
 
 @onready var ground_layer: TileMapLayer = $GroundLayer
@@ -43,6 +44,7 @@ var has_survived: bool = false
 @onready var game_timer: Timer = $GameTimer
 @onready var game_over_screen: CanvasLayer = $GameOver
 @onready var victory_screen: CanvasLayer = $Victory
+
 
 func _ready() -> void:
 	ground_layer.clear()
@@ -76,10 +78,8 @@ func generate_cell(cell_pos: Vector2i) -> void:
 		ground_layer.set_cell(cell_pos, GRASS_SOURCE_ID, COBBLE_TILES.pick_random())
 	else:
 		ground_layer.set_cell(cell_pos, GRASS_SOURCE_ID, GRASS_TILES.pick_random())
-		
 		if Vector2(cell_pos).length() < safe_spawn_radius:
 			return
-			
 		var obstacle_roll := randf()
 		if obstacle_roll < 0.035 and is_space_clear(cell_pos):
 			if obstacle_roll < 0.015:
@@ -120,17 +120,21 @@ func _on_spawn_timer_timeout() -> void:
 		spawn_reaper_wave()
 		
 func spawn_bat_wave() -> void:
-	var bats_to_spawn := 1
+	var base_bats := 1
 	if elapsed_seconds >= 180:
-		bats_to_spawn = 3
+		base_bats = 3
 	elif elapsed_seconds >= 60:
-		bats_to_spawn = 2
+		base_bats = 2
+	bat_spawn_accumulator += float(base_bats) * player.enemy_spawn_multiplier
+	var bats_to_spawn: int = int(bat_spawn_accumulator)
+	bat_spawn_accumulator -= float(bats_to_spawn)
 	for i in range(bats_to_spawn):
 		var bat := BAT_SCENE.instantiate()
 		if elapsed_seconds >= 240:
 			bat.max_hp = 20.0
 			bat.speed = 200.0
 			bat.xp_reward = 1.5
+		bat.speed *= player.enemy_speed_multiplier
 		bat.global_position = get_offscreen_spawn_position()
 		add_child(bat)
 		
@@ -139,8 +143,8 @@ func spawn_reaper_wave() -> void:
 	if reaper_wave_counter < 4:
 		return
 	reaper_wave_counter = 0
-	
-	var reapers_to_spawn := 2 if elapsed_seconds >= 300 else 1
+	var base_reapers := 2 if elapsed_seconds >= 300 else 1
+	var reapers_to_spawn: int = int(round(float(base_reapers) * player.enemy_spawn_multiplier))
 	for i in range(reapers_to_spawn):
 		var reaper := REAPER_SCENE.instantiate()
 		if elapsed_seconds >= 360:
@@ -152,6 +156,7 @@ func spawn_reaper_wave() -> void:
 		elif elapsed_seconds >= 180:
 			reaper.max_hp = 30.0
 			reaper.xp_reward = 2.5
+		reaper.speed *= player.enemy_speed_multiplier
 		reaper.global_position = get_offscreen_spawn_position()
 		add_child(reaper)
 		
@@ -172,13 +177,11 @@ func win_run() -> void:
 	game_timer.stop()
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		enemy.queue_free()
-		
 	var current_level: int = player.level if player != null else 1
 	victory_screen.show_screen(elapsed_seconds, GameData.game_mode, current_level)
 	
 func show_game_over() -> void:
 	spawn_timer.stop()
 	game_timer.stop()
-	
 	var current_level: int = player.level if player != null else 1
 	game_over_screen.show_screen(elapsed_seconds, GameData.game_mode, current_level)

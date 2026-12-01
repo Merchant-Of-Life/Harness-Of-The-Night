@@ -85,6 +85,24 @@ const ALL_SKILLS: Array[Dictionary] = [
 		"name": "Crescendo",
 		"branch": "Grimorire Mastery",
 		"desc": "Final charge deal 2.5x\ndmg & explodes\n-2 Max Charges (min 1)"
+	},
+	{
+		"id": "ashen_brand",
+		"name": "Ashen Brand",
+		"branch": "Pyromancy",
+		"desc": "Hits ignite enemies\n(3.0 dmg/0.5 for 2.5)\n-25% Direct Impact Dmg"
+	},
+	{
+		"id": "hexed_sigil",
+		"name": "Hexed Sigil",
+		"branch": "Abyssal Pact",
+		"desc": "Shots apply Curse\n(+25 dmg taken for 3s)\n-20% Projectile Speed"
+	},
+	{
+		"id": "abyssal_lure",
+		"name": "Abyssal Lure",
+		"branch": "Abyssal Pact",
+		"desc": "+30 XP Gained &\n+20% Spawn Density\nEnemies Move +15% faster"
 	}
 ]
 

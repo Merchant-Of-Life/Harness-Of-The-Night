@@ -32,6 +32,9 @@ var has_burn: bool = false
 var has_curse: bool = false
 var enemy_spawn_multiplier: float = 1.0
 var enemy_speed_multiplier: float = 1.0
+var has_consecrated_halo: bool = false
+var halo_tick_timer: float = 0.0
+var has_wraith_stride: bool = false
 var pending_level_ups: int = 0
 
 var is_invulnerable: bool = false
@@ -74,11 +77,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if Input.is_action_just_pressed("dash") and can_dash and direction != Vector2.ZERO:
-		is_dashing = true
-		can_dash = false
-		dash_direction = direction
-		dash_timer.start()
-		cooldown_timer.start()
+		start_dash(direction)
 	if is_dashing:
 		velocity = dash_direction * dash_speed
 	else:
@@ -89,7 +88,43 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	update_book_orbit(delta)
 	handle_combat_input()
+	update_consecrated_halo(delta)
 	update_animation(direction)
+	
+func start_dash(direction: Vector2) -> void:
+	is_dashing = true
+	can_dash = false
+	dash_direction = direction
+	dash_timer.start()
+	cooldown_timer.start()
+	if has_wraith_stride:
+		if current_charges > 0:
+			current_charges -= 1
+			if current_charges <= 0 and not is_charging:
+				start_recharge()
+			else:
+				ammo_changed.emit(current_charges, max_charges, is_charging)
+		else:
+			current_charges = min(max_charges, current_charges + 1)
+			is_charging = false
+			recharge_timer.stop()
+			book_sprite.play("open")
+			ammo_changed.emit(current_charges, max_charges, is_charging)
+			
+func update_consecrated_halo(delta: float) -> void:
+	if not has_consecrated_halo:
+		return
+	halo_tick_timer += delta
+	if halo_tick_timer >= 0.5:
+		halo_tick_timer -= 0.5
+		var radius: float = get_light_radius()
+		for enemy in get_tree().get_nodes_in_group("enemies"):
+			if enemy is Node2D and not enemy.is_dead and enemy.has_method("take_damage"):
+				if enemy.global_position.distance_to(global_position) <= radius:
+					enemy.take_damage(4.0)
+					
+func get_light_radius() -> float:
+	return 256.0 * point_light.texture_scale * global_scale.x
 	
 func handle_combat_input() -> void:
 	if is_charging or is_dashing:
@@ -106,6 +141,7 @@ func update_book_orbit(delta: float) -> void:
 	var mouse_offset := get_global_mouse_position() - book.global_position
 	if mouse_offset.length() > 15.0:
 		aim_angle = lerp_angle(aim_angle, mouse_offset.angle(), 12.0 * delta)
+
 	var aim_direction := Vector2.from_angle(aim_angle)
 	book_sprite.position = aim_direction * orbit_radius
 	book_sprite.z_index = -1 if aim_direction.y < 0.0 else 1
@@ -143,9 +179,9 @@ func spawn_fireball(shot_direction: Vector2, is_crescendo_shot: bool) -> void:
 	projectile.speed *= projectile_speed_multiplier
 	projectile.pierce_count = bonus_pierce
 	projectile.is_crescendo = is_crescendo_shot
-	var shot_damage: float = calculate_shot_damage()
 	projectile.has_burn = has_burn
 	projectile.has_curse = has_curse
+	var shot_damage: float = calculate_shot_damage()
 	if is_crescendo_shot:
 		shot_damage *= 2.5
 		projectile.scale *= 1.35
@@ -223,6 +259,12 @@ func apply_skill(skill_id: String) -> void:
 			xp_multiplier *= 1.30
 			enemy_spawn_multiplier *= 1.20
 			enemy_speed_multiplier *= 1.15
+		"consecrated_halo":
+			has_consecrated_halo = true
+			damage_multiplier *= 0.80
+		"wraith_stride":
+			has_wraith_stride = true
+			cooldown_timer.wait_time = max(0.15, cooldown_timer.wait_time * 0.70)
 			
 func heal_and_increase_max_hp(amount: int) -> void:
 	max_hp += amount

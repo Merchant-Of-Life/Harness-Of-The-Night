@@ -103,6 +103,18 @@ const ALL_SKILLS: Array[Dictionary] = [
 		"name": "Abyssal Lure",
 		"branch": "Abyssal Pact",
 		"desc": "+30 XP Gained &\n+20% Spawn Density\nEnemies Move +15% faster"
+	},
+	{
+		"id": "consecrated_halo",
+		"name": "Consecrated Halo",
+		"branch": "Lantern & Soul",
+		"desc": "Burns enemies in your\nlight (4.0 dmg / 0.5s)\n-20 Direct Projectile Dmg"
+	},
+	{
+		"id": "wraith_stride",
+		"name": "Wraith Stride",
+		"branch": "Shadow Step",
+		"dese": "-30% Dash Cooldown &\ndashing empty give +1 charge\nDash uses 1 charge if able"
 	}
 ]
 

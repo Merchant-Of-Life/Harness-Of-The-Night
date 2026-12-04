@@ -11,6 +11,7 @@ const SOUL_SHARD_SCENE := preload("res://scenes/SoulShard.tscn")
 var hp: float = 10.0
 var is_dead: bool = false
 var player: CharacterBody2D = null
+var knockback_velocity: Vector2 = Vector2.ZERO
 
 var burn_timer: float = 0.0
 var burn_tick_timer: float = 0.0
@@ -44,6 +45,11 @@ func _process(delta: float) -> void:
 		if burn_timer <= 0.0:
 			burn_damage = 0.0
 			update_status_tint()
+			
+func apply_knowback(force: Vector2) -> void:
+	if is_dead:
+		return
+	knockback_velocity = force
 			
 func apply_burn(tick_damage: float, duration: float) -> void:
 	if is_dead:

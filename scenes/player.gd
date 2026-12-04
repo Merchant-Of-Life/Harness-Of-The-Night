@@ -35,6 +35,15 @@ var enemy_speed_multiplier: float = 1.0
 var has_consecrated_halo: bool = false
 var halo_tick_timer: float = 0.0
 var has_wraith_stride: bool = false
+var has_crimson_ward: bool = false
+var blood_barriers: int = 0
+var ward_regen_timer: float = 0.0
+var has_blood_tithe: bool = false
+var blood_tithe_kills: int = 0
+var has_sanguine_retaliation: bool = false
+var has_kindled_harvest: bool = false
+var shards_expire: bool = false
+var kindled_shard_count: int = 0
 var pending_level_ups: int = 0
 
 var is_invulnerable: bool = false
@@ -89,6 +98,7 @@ func _physics_process(delta: float) -> void:
 	update_book_orbit(delta)
 	handle_combat_input()
 	update_consecrated_halo(delta)
+	update_crimson_ward(delta)
 	update_animation(direction)
 	
 func start_dash(direction: Vector2) -> void:
@@ -123,9 +133,45 @@ func update_consecrated_halo(delta: float) -> void:
 				if enemy.global_position.distance_to(global_position) <= radius:
 					enemy.take_damage(4.0)
 					
+func update_crimson_ward(delta: float) -> void:
+	if not has_crimson_ward or blood_barriers >= 2:
+		return
+	ward_regen_timer += delta
+	if ward_regen_timer >= 40.0:
+		ward_regen_timer -= 40.0
+		blood_barriers = min(2, blood_barriers + 1)
+		
+func trigger_shockwave(radius: float, shock_damage: float, knockback_force: float) -> void:
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy is Node2D and not enemy.is_dead and enemy.has_method("take_damage"):
+			var offset: Vector2 = enemy.global_position - global_position
+			if offset.length() <= radius:
+				enemy.take_damage(shock_damage)
+				if not enemy.is_dead and enemy.has_method("apply_knockback"):
+					var push_dir: Vector2 = offset.normalized() if offset != Vector2.ZERO else Vector2.RIGHT
+					enemy.apply_knockback(push_dir * knockback_force)
+					
 func get_light_radius() -> float:
 	return 256.0 * point_light.texture_scale * global_scale.x
 	
+func on_enemy_killed() -> void:
+	if not has_blood_tithe or is_dead:
+		return
+	blood_tithe_kills += 1
+	if blood_tithe_kills >= 100:
+		blood_tithe_kills = 0
+		if hp < max_hp:
+			hp = min(max_hp, hp + 10)
+			hp_changed.emit(hp, max_hp)
+			
+func on_soul_shard_collected() -> void:
+	if not has_kindled_harvest or is_dead:
+		return
+	kindled_shard_count += 1
+	if kindled_shard_count >= 15:
+		kindled_shard_count = 0
+		trigger_shockwave(get_light_radius(), 15.0, 280.0)
+		
 func handle_combat_input() -> void:
 	if is_charging or is_dashing:
 		return
@@ -141,7 +187,6 @@ func update_book_orbit(delta: float) -> void:
 	var mouse_offset := get_global_mouse_position() - book.global_position
 	if mouse_offset.length() > 15.0:
 		aim_angle = lerp_angle(aim_angle, mouse_offset.angle(), 12.0 * delta)
-
 	var aim_direction := Vector2.from_angle(aim_angle)
 	book_sprite.position = aim_direction * orbit_radius
 	book_sprite.z_index = -1 if aim_direction.y < 0.0 else 1
@@ -265,6 +310,19 @@ func apply_skill(skill_id: String) -> void:
 		"wraith_stride":
 			has_wraith_stride = true
 			cooldown_timer.wait_time = max(0.15, cooldown_timer.wait_time * 0.70)
+		"crimson_ward":
+			has_crimson_ward = true
+			blood_barriers = min(2, blood_barriers + 1)
+			iframes_timer.wait_time = max(0.20, iframes_timer.wait_time * 0.65)
+		"blood_tithe":
+			has_blood_tithe = true
+			xp_multiplier *= 0.85
+		"sanguine_retaliation":
+			has_sanguine_retaliation = true
+			speed = max(100.0, speed * 0.90)
+		"kindled_harvest":
+			has_kindled_harvest = true
+			shards_expire = true
 			
 func heal_and_increase_max_hp(amount: int) -> void:
 	max_hp += amount
@@ -297,8 +355,13 @@ func take_damage(amount: int) -> void:
 		return
 	if dodge_chance > 0.0 and randf() < dodge_chance:
 		return
+	if blood_barriers > 0:
+		blood_barriers -= 1
+		return
 	hp = max(0, hp - amount)
 	hp_changed.emit(hp, max_hp)
+	if has_sanguine_retaliation:
+		trigger_shockwave(180.0, 25.0, 360.0)
 	if hp <= 0:
 		die()
 	else:

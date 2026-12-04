@@ -12,7 +12,7 @@ const ALL_SKILLS: Array[Dictionary] = [
 		"id": "murmur",
 		"name": "Murmur",
 		"branch": "Grimoire Mastery",
-		"desc": "+25% Cast Speed\n-20% Recharge Time"
+		"desc": "+25% Cast Speed\n+20% Recharge Time"
 	},
 	{
 		"id": "guideness_of_light",
@@ -58,7 +58,7 @@ const ALL_SKILLS: Array[Dictionary] = [
 	},
 	{
 		"id": "veil_of_mist",
-		"name": "veil of mist",
+		"name": "Veil of Mist",
 		"branch": "Shadow Step",
 		"desc": "15% Dodge Chance\n-30% Iframes Duration"
 	},
@@ -78,46 +78,69 @@ const ALL_SKILLS: Array[Dictionary] = [
 		"id": "searing_lance",
 		"name": "Searing Lance",
 		"branch": "Pyromancy",
-		"desc": "Shots Pierce +1 enemy &\nfly +20 faster\n-1 Max Charge"
+		"desc": "Shots pierce +1 enemy &\nfly +20% faster\n-1 Max Charge"
 	},
 	{
-		"id": "cerscendo",
+		"id": "crescendo",
 		"name": "Crescendo",
-		"branch": "Grimorire Mastery",
-		"desc": "Final charge deal 2.5x\ndmg & explodes\n-2 Max Charges (min 1)"
+		"branch": "Grimoire Mastery",
+		"desc": "Final charge deals 2.5x\ndmg & explodes\n-2 Max Charges (min 1)"
 	},
 	{
 		"id": "ashen_brand",
 		"name": "Ashen Brand",
 		"branch": "Pyromancy",
-		"desc": "Hits ignite enemies\n(3.0 dmg/0.5 for 2.5)\n-25% Direct Impact Dmg"
+		"desc": "Hits ignite enemies\n(3.0 dmg/0.5s for 2.5s)\n-25% Direct Impact Dmg"
 	},
 	{
 		"id": "hexed_sigil",
 		"name": "Hexed Sigil",
 		"branch": "Abyssal Pact",
-		"desc": "Shots apply Curse\n(+25 dmg taken for 3s)\n-20% Projectile Speed"
+		"desc": "Shots apply Curse\n(+25% dmg taken for 3s)\n-20% Projectile Speed"
 	},
 	{
 		"id": "abyssal_lure",
 		"name": "Abyssal Lure",
 		"branch": "Abyssal Pact",
-		"desc": "+30 XP Gained &\n+20% Spawn Density\nEnemies Move +15% faster"
+		"desc": "+30% XP Gained &\n+20% Spawn Density\nEnemies move +15% faster"
 	},
 	{
 		"id": "consecrated_halo",
 		"name": "Consecrated Halo",
 		"branch": "Lantern & Soul",
-		"desc": "Burns enemies in your\nlight (4.0 dmg / 0.5s)\n-20 Direct Projectile Dmg"
+		"desc": "Burns enemies in your\nlight (4.0 dmg / 0.5s)\n-20% Direct Projectile Dmg"
 	},
 	{
 		"id": "wraith_stride",
 		"name": "Wraith Stride",
 		"branch": "Shadow Step",
-		"dese": "-30% Dash Cooldown &\ndashing empty give +1 charge\nDash uses 1 charge if able"
+		"desc": "-30% Dash Cooldown &\ndashing empty gives +1 charge\nDash uses 1 charge if able"
+	},
+	{
+		"id": "crimson_ward",
+		"name": "Crimson Ward",
+		"branch": "Blood & Vitality",
+		"desc": "Blocks 1 hit every 40s\n(max 2 barriers)\n-35% Iframes Duration"
+	},
+	{
+		"id": "blood_tithe",
+		"name": "Blood Tithe",
+		"branch": "Blood & Vitality",
+		"desc": "Every 100 kills heals\n1 missing Heart\n-15% XP Gained"
+	},
+	{
+		"id": "sanguine_retaliation",
+		"name": "Sanguine Retaliation",
+		"branch": "Blood & Vitality",
+		"desc": "Taking damage triggers a\n25 dmg knockback wave\n-10% Movement Speed"
+	},
+	{
+		"id": "kindled_harvest",
+		"name": "Kindled Harvest",
+		"branch": "Lantern & Soul",
+		"desc": "Every 15 Soul Shards\nunleashes a 15 dmg Nova\nUncollected shards fade (8s)"
 	}
 ]
-
 
 static func get_random_skills(count: int) -> Array[Dictionary]:
 	var pool: Array[Dictionary] = ALL_SKILLS.duplicate()

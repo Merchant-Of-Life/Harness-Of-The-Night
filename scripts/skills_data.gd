@@ -1,6 +1,8 @@
 class_name SkillData
 extends RefCounted
 
+const MAX_SKILL_SLOTS: int = 6
+
 const ALL_SKILLS: Array[Dictionary] = [
 	{
 		"id": "wick_and_flint",
@@ -142,8 +144,15 @@ const ALL_SKILLS: Array[Dictionary] = [
 	}
 ]
 
-static func get_random_skills(count: int) -> Array[Dictionary]:
-	var pool: Array[Dictionary] = ALL_SKILLS.duplicate()
+static func get_random_skills(count: int, owned_skills: Dictionary = {}) -> Array[Dictionary]:
+	var pool: Array[Dictionary] = []
+	var slots_full: bool = owned_skills.size() >= MAX_SKILL_SLOTS
+	for skill in ALL_SKILLS:
+		if slots_full:
+			if owned_skills.has(skill["id"]):
+				pool.append(skill)
+			else:
+				pool.append(skill)
 	pool.shuffle()
 	var chosen: Array[Dictionary] = []
 	for i in range(min(count, pool.size())):

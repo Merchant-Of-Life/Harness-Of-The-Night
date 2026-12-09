@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://f0ffftmjivet" path="res://assets/player/14 - hit.png" id="4_fjrip"]
 [ext_resource type="Texture2D" uid="uid://1o0foolexog5" path="res://assets/player/15 - death.png" id="4_smehm"]
 [ext_resource type="Texture2D" uid="uid://cra6f0tmc01ob" path="res://assets/player/1 - Idle.png" id="5_ur7pv"]
-[ext_resource type="Texture2D" uid="uid://repsybchyo68" path="res://assets/weapons/book/Sprite Sheet.png" id="6_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://bww3ndskejdhc" path="res://assets/player/2 - Run.png" id="6_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://boif23ibrqvcs" path="res://assets/weapons/book/bookt.png" id="7_fjrip"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
 atlas = ExtResource("3_fjrip")
@@ -295,32 +295,34 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
-atlas = ExtResource("6_tuyoq")
-region = Rect2(0, 512, 512, 512)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
-atlas = ExtResource("6_tuyoq")
-region = Rect2(512, 512, 512, 512)
+atlas = ExtResource("7_fjrip")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
-atlas = ExtResource("6_tuyoq")
-region = Rect2(1024, 512, 512, 512)
+atlas = ExtResource("7_fjrip")
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
-atlas = ExtResource("6_tuyoq")
-region = Rect2(1536, 512, 512, 512)
+atlas = ExtResource("7_fjrip")
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
-atlas = ExtResource("6_tuyoq")
-region = Rect2(2048, 512, 512, 512)
+atlas = ExtResource("7_fjrip")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("7_fjrip")
+region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ko505"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fjrip")
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smehm")
 }, {
@@ -332,6 +334,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
 }],
 "loop": 0,
 "name": &"open",
@@ -393,7 +398,7 @@ wait_time = 0.08
 position = Vector2(0, -24)
 
 [node name="BookSprite" type="AnimatedSprite2D" parent="Book" unique_id=999191480]
-scale = Vector2(0.05, 0.05)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_ko505")
 animation = &"open"
 frame = 4

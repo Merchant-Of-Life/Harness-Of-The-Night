@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://repsybchyo68"
-path="res://.godot/imported/Sprite Sheet.png-e2f75727498181db66d4bd393a1f0512.ctex"
+uid="uid://boif23ibrqvcs"
+path="res://.godot/imported/bookt.png-32128815e28bf15ab8002de0edb184df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/weapons/book/Sprite Sheet.png"
-dest_files=["res://.godot/imported/Sprite Sheet.png-e2f75727498181db66d4bd393a1f0512.ctex"]
+source_file="res://assets/weapons/book/bookt.png"
+dest_files=["res://.godot/imported/bookt.png-32128815e28bf15ab8002de0edb184df.ctex"]
 
 [params]
 

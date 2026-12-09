@@ -6,6 +6,7 @@ signal xp_changed(current_xp: float, xp_to_next: float, level: int)
 signal leveled_up
 
 const FIREBALL_SCENE := preload("res://scenes/fireball.tscn")
+const MAX_SKILL_SLOTS: int = 6
 
 @export var attack_style: String = "magic"
 @export var max_hp: int = 30
@@ -18,6 +19,8 @@ var power: int = 10
 var level: int = 1
 var current_xp: float = 0.0
 var xp_to_next_level: float = 10.0
+var owned_skills: Dictionary = {}
+
 var krakens_stack: int = 0
 var xp_multiplier: float = 1.0
 var dodge_chance: float = 0.0
@@ -27,21 +30,29 @@ var projectile_count: int = 1
 var damage_multiplier: float = 1.0
 var projectile_speed_multiplier: float = 1.0
 var bonus_pierce: int = 0
+
 var has_crescendo: bool = false
+var crescendo_ranks: int = 0
 var has_burn: bool = false
 var has_curse: bool = false
 var enemy_spawn_multiplier: float = 1.0
 var enemy_speed_multiplier: float = 1.0
 var has_consecrated_halo: bool = false
+var halo_ranks: int = 0
 var halo_tick_timer: float = 0.0
 var has_wraith_stride: bool = false
+var wraith_stride_ranks: int = 0
 var has_crimson_ward: bool = false
+var crimson_ward_ranks: int = 0
 var blood_barriers: int = 0
 var ward_regen_timer: float = 0.0
 var has_blood_tithe: bool = false
+var blood_tithe_ranks: int = 0
 var blood_tithe_kills: int = 0
 var has_sanguine_retaliation: bool = false
+var sanguine_retaliation_ranks: int = 0
 var has_kindled_harvest: bool = false
+var kindled_harvest_ranks: int = 0
 var shards_expire: bool = false
 var kindled_shard_count: int = 0
 var pending_level_ups: int = 0
@@ -71,7 +82,6 @@ var current_charges: int = 6
 @onready var iframes_timer: Timer = $Iframes
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 @onready var death_timer: Timer = $DeathTimer
-
 
 func _ready() -> void:
 	hp = max_hp
@@ -115,7 +125,7 @@ func start_dash(direction: Vector2) -> void:
 			else:
 				ammo_changed.emit(current_charges, max_charges, is_charging)
 		else:
-			current_charges = min(max_charges, current_charges + 1)
+			current_charges = min(max_charges, current_charges + wraith_stride_ranks)
 			is_charging = false
 			recharge_timer.stop()
 			book_sprite.play("open")
@@ -128,18 +138,22 @@ func update_consecrated_halo(delta: float) -> void:
 	if halo_tick_timer >= 0.5:
 		halo_tick_timer -= 0.5
 		var radius: float = get_light_radius()
+		var halo_damage: float = 4.0 * float(halo_ranks)
 		for enemy in get_tree().get_nodes_in_group("enemies"):
 			if enemy is Node2D and not enemy.is_dead and enemy.has_method("take_damage"):
 				if enemy.global_position.distance_to(global_position) <= radius:
-					enemy.take_damage(4.0)
+					enemy.take_damage(halo_damage)
 					
 func update_crimson_ward(delta: float) -> void:
-	if not has_crimson_ward or blood_barriers >= 2:
+	if not has_crimson_ward:
+		return
+	var max_barriers: int = 1 + crimson_ward_ranks
+	if blood_barriers >= max_barriers:
 		return
 	ward_regen_timer += delta
 	if ward_regen_timer >= 40.0:
 		ward_regen_timer -= 40.0
-		blood_barriers = min(2, blood_barriers + 1)
+		blood_barriers = min(max_barriers, blood_barriers + 1)
 		
 func trigger_shockwave(radius: float, shock_damage: float, knockback_force: float) -> void:
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -158,7 +172,8 @@ func on_enemy_killed() -> void:
 	if not has_blood_tithe or is_dead:
 		return
 	blood_tithe_kills += 1
-	if blood_tithe_kills >= 100:
+	var kills_needed: int = max(25, int(round(100.0 / float(blood_tithe_ranks))))
+	if blood_tithe_kills >= kills_needed:
 		blood_tithe_kills = 0
 		if hp < max_hp:
 			hp = min(max_hp, hp + 10)
@@ -170,7 +185,7 @@ func on_soul_shard_collected() -> void:
 	kindled_shard_count += 1
 	if kindled_shard_count >= 15:
 		kindled_shard_count = 0
-		trigger_shockwave(get_light_radius(), 15.0, 280.0)
+		trigger_shockwave(get_light_radius(), 15.0 * float(kindled_harvest_ranks), 280.0)
 		
 func handle_combat_input() -> void:
 	if is_charging or is_dashing:
@@ -228,7 +243,7 @@ func spawn_fireball(shot_direction: Vector2, is_crescendo_shot: bool) -> void:
 	projectile.has_curse = has_curse
 	var shot_damage: float = calculate_shot_damage()
 	if is_crescendo_shot:
-		shot_damage *= 2.5
+		shot_damage *= 1.5 + (1.0 * float(crescendo_ranks))
 		projectile.scale *= 1.35
 	projectile.damage = shot_damage
 	get_parent().add_child(projectile)
@@ -249,6 +264,7 @@ func start_recharge() -> void:
 	recharge_timer.start()
 	
 func apply_skill(skill_id: String) -> void:
+	owned_skills[skill_id] = owned_skills.get(skill_id, 0) + 1
 	match skill_id:
 		"wick_and_flint":
 			power += 4
@@ -293,35 +309,45 @@ func apply_skill(skill_id: String) -> void:
 			reduce_max_charges(1)
 		"crescendo":
 			has_crescendo = true
+			crescendo_ranks += 1
 			reduce_max_charges(2)
 		"ashen_brand":
 			has_burn = true
-			damage_multiplier *= 0.75
+			power += 2
+			damage_multiplier *= 0.85
 		"hexed_sigil":
 			has_curse = true
-			projectile_speed_multiplier *= 0.80
+			power += 2
+			projectile_speed_multiplier *= 0.85
 		"abyssal_lure":
 			xp_multiplier *= 1.30
 			enemy_spawn_multiplier *= 1.20
 			enemy_speed_multiplier *= 1.15
 		"consecrated_halo":
 			has_consecrated_halo = true
-			damage_multiplier *= 0.80
+			halo_ranks += 1
+			damage_multiplier *= 0.85
 		"wraith_stride":
 			has_wraith_stride = true
+			wraith_stride_ranks += 1
 			cooldown_timer.wait_time = max(0.15, cooldown_timer.wait_time * 0.70)
 		"crimson_ward":
 			has_crimson_ward = true
-			blood_barriers = min(2, blood_barriers + 1)
-			iframes_timer.wait_time = max(0.20, iframes_timer.wait_time * 0.65)
+			crimson_ward_ranks += 1
+			var max_barriers: int = 1 + crimson_ward_ranks
+			blood_barriers = min(max_barriers, blood_barriers + 1)
+			iframes_timer.wait_time = max(0.20, iframes_timer.wait_time * 0.75)
 		"blood_tithe":
 			has_blood_tithe = true
+			blood_tithe_ranks += 1
 			xp_multiplier *= 0.85
 		"sanguine_retaliation":
 			has_sanguine_retaliation = true
+			sanguine_retaliation_ranks += 1
 			speed = max(100.0, speed * 0.90)
 		"kindled_harvest":
 			has_kindled_harvest = true
+			kindled_harvest_ranks += 1
 			shards_expire = true
 			
 func heal_and_increase_max_hp(amount: int) -> void:
@@ -361,7 +387,7 @@ func take_damage(amount: int) -> void:
 	hp = max(0, hp - amount)
 	hp_changed.emit(hp, max_hp)
 	if has_sanguine_retaliation:
-		trigger_shockwave(180.0, 25.0, 360.0)
+		trigger_shockwave(180.0, 25.0 * float(sanguine_retaliation_ranks), 360.0)
 	if hp <= 0:
 		die()
 	else:

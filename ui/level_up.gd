@@ -20,14 +20,26 @@ func _ready() -> void:
 	delay_timer.timeout.connect(_on_delay_timer_timeout)
 	
 func open_level_up() -> void:
-	current_choices = SkillData.get_random_skills(3)
-	for i in range(3):
-		var skill := current_choices[i]
+	var owned_skills: Dictionary = {}
+	if player != null:
+		owned_skills = player.owned_skills
+	current_choices = SkillData.get_random_skills(3, owned_skills)
+	for i in range(card_buttons.size()):
 		var button := card_buttons[i]
-		button.get_node("VBoxContainer/BranchLabel").text = skill["branch"]
-		button.get_node("VBoxContainer/TitleLabel").text = skill["name"]
-		button.get_node("VBoxContainer/DescLabel").text = skill["desc"]
-		button.disabled = true
+		if i < current_choices.size():
+			var skill := current_choices[i]
+			var current_rank: int = owned_skills.get(skill["id"], 0)
+			if current_rank == 0:
+				button.get_node("VBoxContainer/BranchLabel").text = skill["branch"] + " | Slot " + str(owned_skills.size() + 1) + "/" + str(SkillData.MAX_SKILL_SLOTS)
+				button.get_node("VBoxContainer/TitleLabel").text = skill["name"]
+			else:
+				button.get_node("VBoxContainer/BranchLabel").text = skill["branch"] + " | Lv. " + str(current_rank) + " -> " + str(current_rank + 1)
+				button.get_node("VBoxContainer/TitleLabel").text = skill["name"] + " (Lv. " + str(current_rank + 1) + ")"
+			button.get_node("VBoxContainer/DescLabel").text = skill["desc"]
+			button.visible = true
+			button.disabled = true
+		else:
+			button.visible = false
 	visible = true
 	get_tree().paused = true
 	delay_timer.start()

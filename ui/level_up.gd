@@ -24,16 +24,19 @@ func open_level_up() -> void:
 	if player != null:
 		owned_skills = player.owned_skills
 	current_choices = SkillData.get_random_skills(3, owned_skills)
+	if current_choices.is_empty():
+		push_warning("LevelUp: SkillData returned 0 skills.")
+		return
 	for i in range(card_buttons.size()):
 		var button := card_buttons[i]
+		button.visible = true
+		button.disabled = true
 		if i < current_choices.size():
 			var skill := current_choices[i]
 			var current_rank: int = owned_skills.get(skill["id"], 0)
 			if current_rank == 0:
-				button.get_node("VBoxContainer/BranchLabel").text = skill["branch"] + " | Slot " + str(owned_skills.size() + 1) + "/" + str(SkillData.MAX_SKILL_SLOTS)
 				button.get_node("VBoxContainer/TitleLabel").text = skill["name"]
 			else:
-				button.get_node("VBoxContainer/BranchLabel").text = skill["branch"] + " | Lv. " + str(current_rank) + " -> " + str(current_rank + 1)
 				button.get_node("VBoxContainer/TitleLabel").text = skill["name"] + " (Lv. " + str(current_rank + 1) + ")"
 			button.get_node("VBoxContainer/DescLabel").text = skill["desc"]
 			button.visible = true

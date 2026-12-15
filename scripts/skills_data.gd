@@ -153,6 +153,8 @@ static func get_random_skills(count: int, owned_skills: Dictionary = {}) -> Arra
 				pool.append(skill)
 			else:
 				pool.append(skill)
+	if pool.is_empty():
+		pool = ALL_SKILLS.duplicate()
 	pool.shuffle()
 	var chosen: Array[Dictionary] = []
 	for i in range(min(count, pool.size())):

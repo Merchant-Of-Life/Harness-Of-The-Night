@@ -160,3 +160,8 @@ static func get_random_skills(count: int, owned_skills: Dictionary = {}) -> Arra
 	for i in range(min(count, pool.size())):
 		chosen.append(pool[i])
 	return chosen
+static func get_skill_by_id(skill_id: String) -> Dictionary:
+	for skill in ALL_SKILLS:
+		if skill["id"] == skill_id:
+			return skill
+	return {}

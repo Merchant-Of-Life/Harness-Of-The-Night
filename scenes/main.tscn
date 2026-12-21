@@ -325,7 +325,7 @@ color = Color(0.078431375, 0.09411765, 0.14117648, 1)
 y_sort_enabled = true
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1870476767]
-wait_time = 2.0
+wait_time = 3.0
 autostart = true
 
 [node name="GameTimer" type="Timer" parent="." unique_id=441170365]

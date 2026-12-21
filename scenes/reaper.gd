@@ -13,7 +13,7 @@ var can_attack: bool = true
 func _init() -> void:
 	max_hp = 20.0
 	damage = 10
-	speed = 135.0
+	speed = 115.0
 	xp_reward = 2.0
 	
 func _physics_process(_delta:float) -> void:

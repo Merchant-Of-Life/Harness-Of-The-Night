@@ -9,7 +9,7 @@ const FIREBALL_SCENE := preload("res://scenes/fireball.tscn")
 const MAX_SKILL_SLOTS: int = 6
 
 @export var attack_style: String = "magic"
-@export var max_hp: int = 30
+@export var max_hp: int = 40
 @export var speed: float = 220.0
 @export var dash_speed: float = 650.0
 @export var max_charges: int = 6

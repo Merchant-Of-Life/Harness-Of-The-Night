@@ -4,7 +4,7 @@ extends CharacterBody2D
 const SOUL_SHARD_SCENE := preload("res://scenes/SoulShard.tscn")
 
 @export var max_hp: float = 10.0
-@export var speed: float = 150.0
+@export var speed: float = 155.0
 @export var damage: int = 10
 @export var xp_reward: float = 1.0
 

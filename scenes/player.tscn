@@ -381,10 +381,11 @@ wait_time = 0.25
 one_shot = true
 
 [node name="RechargeTimer" type="Timer" parent="." unique_id=109503665]
-wait_time = 1.2
+wait_time = 0.9
 one_shot = true
 
 [node name="Iframes" type="Timer" parent="." unique_id=548025678]
+wait_time = 1.2999999999999998
 one_shot = true
 
 [node name="DeathTimer" type="Timer" parent="." unique_id=253116810]

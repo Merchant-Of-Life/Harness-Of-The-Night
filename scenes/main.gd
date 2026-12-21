@@ -132,7 +132,7 @@ func spawn_bat_wave() -> void:
 		var bat := BAT_SCENE.instantiate()
 		if elapsed_seconds >= 240:
 			bat.max_hp = 20.0
-			bat.speed = 200.0
+			bat.speed = 185.0
 			bat.xp_reward = 1.5
 		bat.speed *= player.enemy_speed_multiplier
 		bat.global_position = get_offscreen_spawn_position()

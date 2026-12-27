@@ -6,7 +6,22 @@
 [ext_resource type="FontFile" uid="uid://cenjex7vgcjv1" path="res://assets/fonts/MiniSerif.ttf" id="3_npydk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_neqau"]
-bg_color = Color(0.078431375, 0.07058824, 0.11372549, 1)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14117648, 0.09019608, 0.10980392, 0.92156863)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.56078434, 0.20392157, 0.22352941, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.43137255)
+shadow_size = 6
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1549065460]
 process_mode = 3
@@ -19,7 +34,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.627451)
+color = Color(0.050980393, 0.043137256, 0.05490196, 0.84313726)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=400020259]
 anchors_preset = 15
@@ -41,7 +56,9 @@ theme_override_constants/separation = 14
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/SplitHBox/VBoxContainer" unique_id=1599357491]
 layout_mode = 2
-theme_override_constants/outline_size = 4
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
+theme_override_colors/font_outline_color = Color(0.050980393, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 32
 text = "PAUSED"
@@ -72,6 +89,9 @@ theme_override_constants/separation = 12
 
 [node name="SkillsHeader" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn" unique_id=2095670074]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
+theme_override_colors/font_outline_color = Color(0.050980393, 0.043137256, 0.05490196, 1)
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 22
 text = "Bound Skills (0/6)"
@@ -79,7 +99,7 @@ horizontal_alignment = 1
 
 [node name="SlotsGrid" type="GridContainer" parent="CenterContainer/SplitHBox/SkillsColumn" unique_id=2084979264]
 layout_mode = 2
-theme_override_constants/h_separation = 12
+theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 12
 columns = 2
 
@@ -102,12 +122,14 @@ alignment = 1
 
 [node name="BranchLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot1/MarginContainer/VBoxContainer" unique_id=28190012]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4862745, 0.42745098, 0.4392157, 1)
 theme_override_fonts/font = ExtResource("3_npydk")
 theme_override_font_sizes/font_size = 13
 text = "Pyromancy"
 
 [node name="NameLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot1/MarginContainer/VBoxContainer" unique_id=1525734889]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 15
 text = "Wick and Flint (Lv. 1)"
@@ -132,12 +154,14 @@ alignment = 1
 
 [node name="BranchLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot2/MarginContainer/VBoxContainer" unique_id=1173502797]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4862745, 0.42745098, 0.4392157, 1)
 theme_override_fonts/font = ExtResource("3_npydk")
 theme_override_font_sizes/font_size = 13
 text = "Pyromancy"
 
 [node name="NameLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot2/MarginContainer/VBoxContainer" unique_id=351065285]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 15
 text = "Wick and Flint (Lv. 1)"
@@ -162,12 +186,14 @@ alignment = 1
 
 [node name="BranchLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot3/MarginContainer/VBoxContainer" unique_id=362546050]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4862745, 0.42745098, 0.4392157, 1)
 theme_override_fonts/font = ExtResource("3_npydk")
 theme_override_font_sizes/font_size = 13
 text = "Pyromancy"
 
 [node name="NameLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot3/MarginContainer/VBoxContainer" unique_id=1200968306]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 15
 text = "Wick and Flint (Lv. 1)"
@@ -192,12 +218,14 @@ alignment = 1
 
 [node name="BranchLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot4/MarginContainer/VBoxContainer" unique_id=154379197]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4862745, 0.42745098, 0.4392157, 1)
 theme_override_fonts/font = ExtResource("3_npydk")
 theme_override_font_sizes/font_size = 13
 text = "Pyromancy"
 
 [node name="NameLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot4/MarginContainer/VBoxContainer" unique_id=1663644617]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 15
 text = "Wick and Flint (Lv. 1)"
@@ -222,12 +250,14 @@ alignment = 1
 
 [node name="BranchLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot5/MarginContainer/VBoxContainer" unique_id=1433660890]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4862745, 0.42745098, 0.4392157, 1)
 theme_override_fonts/font = ExtResource("3_npydk")
 theme_override_font_sizes/font_size = 13
 text = "Pyromancy"
 
 [node name="NameLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot5/MarginContainer/VBoxContainer" unique_id=1893931336]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 15
 text = "Wick and Flint (Lv. 1)"
@@ -252,12 +282,14 @@ alignment = 1
 
 [node name="BranchLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot6/MarginContainer/VBoxContainer" unique_id=1112311051]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4862745, 0.42745098, 0.4392157, 1)
 theme_override_fonts/font = ExtResource("3_npydk")
 theme_override_font_sizes/font_size = 13
 text = "Pyromancy"
 
 [node name="NameLabel" type="Label" parent="CenterContainer/SplitHBox/SkillsColumn/SlotsGrid/Slot6/MarginContainer/VBoxContainer" unique_id=1739558316]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
 theme_override_fonts/font = ExtResource("2_avurv")
 theme_override_font_sizes/font_size = 15
 text = "Wick and Flint (Lv. 1)"

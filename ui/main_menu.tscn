@@ -231,6 +231,18 @@
 [ext_resource type="FontFile" uid="uid://dc04v0tmqpwnb" path="res://assets/fonts/MiniCard.ttf" id="229_3nt2r"]
 [ext_resource type="FontFile" uid="uid://cenjex7vgcjv1" path="res://assets/fonts/MiniSerif.ttf" id="229_av4k5"]
 
+[sub_resource type="Gradient" id="Gradient_av4k5"]
+offsets = PackedFloat32Array(0, 0.49283668, 1)
+colors = PackedColorArray(0.14117648, 0.16470589, 0.24705882, 1, 0.078431375, 0.09411765, 0.14117648, 1, 0.02745098, 0.03529412, 0.05882353, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4txfo"]
+gradient = SubResource("Gradient_av4k5")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.38)
+fill_to = Vector2(1, 0.38)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_neqau"]
 animations = [{
 "frames": [{
@@ -928,6 +940,76 @@ animations = [{
 "speed": 34.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_av4k5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j41ni"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a37ds"]
+content_margin_left = 28.0
+content_margin_top = 10.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.56078434, 0.20392157, 0.22352941, 0.14901961)
+border_width_left = 3
+border_width_bottom = 3
+border_color = Color(0.56078434, 0.20392157, 0.22352941, 1)
+shadow_color = Color(0.56078434, 0.20392157, 0.22352941, 0.21568628)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_064dp"]
+content_margin_left = 28.0
+content_margin_top = 10.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.050980393, 0.043137256, 0.05490196, 0)
+border_width_bottom = 1
+border_color = Color(0.4862745, 0.42745098, 0.4392157, 0.43137255)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jdhbu"]
+content_margin_left = 28.0
+content_margin_top = 10.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
+border_width_left = 3
+border_width_bottom = 2
+
+[sub_resource type="Theme" id="Theme_m7kau"]
+Button/colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0.050980393, 0.043137256, 0.05490196, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 4
+Button/font_sizes/font_size = 22
+Button/fonts/font = ExtResource("229_av4k5")
+Button/styles/disabled = SubResource("StyleBoxFlat_av4k5")
+Button/styles/focus = SubResource("StyleBoxEmpty_j41ni")
+Button/styles/hover = SubResource("StyleBoxFlat_a37ds")
+Button/styles/normal = SubResource("StyleBoxFlat_064dp")
+Button/styles/pressed = SubResource("StyleBoxFlat_jdhbu")
+
 [node name="MainMenu" type="Control" unique_id=1080666582]
 layout_mode = 3
 anchors_preset = 15
@@ -946,6 +1028,17 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.078431375, 0.09411765, 0.14117648, 1)
 
+[node name="glow" type="TextureRect" parent="." unique_id=343323214]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_4txfo")
+expand_mode = 1
+
 [node name="TitleLogo" type="AnimatedSprite2D" parent="." unique_id=262943721]
 position = Vector2(576, 210)
 scale = Vector2(0.726, 0.75)
@@ -962,16 +1055,19 @@ offset_bottom = 474.0
 theme_override_constants/separation = 14
 
 [node name="PlayButton" type="Button" parent="MainButtons" unique_id=2094559851]
-custom_minimum_size = Vector2(240, 46)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme = SubResource("Theme_m7kau")
 theme_override_fonts/font = ExtResource("229_av4k5")
 theme_override_font_sizes/font_size = 22
 text = "PLAY"
 
 [node name="QuitButton" type="Button" parent="MainButtons" unique_id=909874250]
-custom_minimum_size = Vector2(240, 45)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_m7kau")
 theme_override_fonts/font = ExtResource("229_av4k5")
 theme_override_font_sizes/font_size = 22
 text = "QUIT"
@@ -993,26 +1089,34 @@ text = "SELECT MODE"
 horizontal_alignment = 1
 
 [node name="QuickButton" type="Button" parent="ModeButtons" unique_id=263584449]
-custom_minimum_size = Vector2(240, 40)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_m7kau")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "RUSH (10 MIN)"
 
 [node name="StandardButton" type="Button" parent="ModeButtons" unique_id=325926389]
-custom_minimum_size = Vector2(240, 40)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_m7kau")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "TRIAL (20 MIN)"
 
 [node name="EndlessButton" type="Button" parent="ModeButtons" unique_id=762104880]
-custom_minimum_size = Vector2(240, 40)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_m7kau")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "BOUNDLESS"
 
 [node name="BackButton" type="Button" parent="ModeButtons" unique_id=1451362013]
-custom_minimum_size = Vector2(240, 36)
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_m7kau")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "RETURN"
 

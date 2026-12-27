@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bfj31ykosceu1" path="res://ui/victory.gd" id="1_qa52b"]
 [ext_resource type="FontFile" uid="uid://dc04v0tmqpwnb" path="res://assets/fonts/MiniCard.ttf" id="1_uhicc"]
 [ext_resource type="FontFile" uid="uid://cenjex7vgcjv1" path="res://assets/fonts/MiniSerif.ttf" id="2_qa52b"]
+[ext_resource type="Theme" uid="uid://beyh8q6gy3qp4" path="res://ui/funny_colors.tres" id="4_5kp40"]
 
 [node name="Victory" type="CanvasLayer" unique_id=629682145]
 process_mode = 3
@@ -60,11 +61,12 @@ theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=123210064]
-custom_minimum_size = Vector2(240, 52)
+custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("2_qa52b")
-theme_override_font_sizes/font_size = 22
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_5kp40")
+theme_override_font_sizes/font_size = 30
 text = "Main Menu"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

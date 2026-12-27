@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bdawgvudywx8t" path="res://game_over.gd" id="1_j1fe5"]
 [ext_resource type="FontFile" uid="uid://dc04v0tmqpwnb" path="res://assets/fonts/MiniCard.ttf" id="2_xjda6"]
 [ext_resource type="FontFile" uid="uid://cenjex7vgcjv1" path="res://assets/fonts/MiniSerif.ttf" id="3_akjlf"]
+[ext_resource type="Theme" uid="uid://beyh8q6gy3qp4" path="res://ui/funny_colors.tres" id="4_xjda6"]
 
 [node name="GameOver" type="CanvasLayer" unique_id=1441880097]
 process_mode = 3
@@ -59,21 +60,22 @@ horizontal_alignment = 1
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1350694318]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 20
+theme = ExtResource("4_xjda6")
+theme_override_constants/separation = 24
 
 [node name="RetryButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1494181872]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(220, 48)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("3_akjlf")
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 30
 text = "Retry"
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=652792935]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(220, 48)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("3_akjlf")
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 30
 text = "Main Menu"
 

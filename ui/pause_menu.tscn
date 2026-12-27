@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c8fbge0hukcrj" path="res://pause_menu.gd" id="1_fob5h"]
 [ext_resource type="FontFile" uid="uid://dc04v0tmqpwnb" path="res://assets/fonts/MiniCard.ttf" id="2_avurv"]
+[ext_resource type="Theme" uid="uid://beyh8q6gy3qp4" path="res://ui/funny_colors.tres" id="2_npydk"]
 [ext_resource type="FontFile" uid="uid://cenjex7vgcjv1" path="res://assets/fonts/MiniSerif.ttf" id="3_npydk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_neqau"]
@@ -35,6 +36,7 @@ theme_override_constants/separation = 64
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("2_npydk")
 theme_override_constants/separation = 14
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/SplitHBox/VBoxContainer" unique_id=1599357491]
@@ -46,21 +48,21 @@ text = "PAUSED"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="CenterContainer/SplitHBox/VBoxContainer" unique_id=193985910]
+custom_minimum_size = Vector2(240, 46)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_npydk")
-theme_override_font_sizes/font_size = 18
+mouse_default_cursor_shape = 2
 text = "Resume"
 
 [node name="RestartButton" type="Button" parent="CenterContainer/SplitHBox/VBoxContainer" unique_id=424916535]
+custom_minimum_size = Vector2(240, 46)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_npydk")
-theme_override_font_sizes/font_size = 18
+mouse_default_cursor_shape = 2
 text = "Restart"
 
 [node name="MainMenuButton" type="Button" parent="CenterContainer/SplitHBox/VBoxContainer" unique_id=519569830]
+custom_minimum_size = Vector2(240, 46)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_npydk")
-theme_override_font_sizes/font_size = 18
+mouse_default_cursor_shape = 2
 text = "Main Menu"
 
 [node name="SkillsColumn" type="VBoxContainer" parent="CenterContainer/SplitHBox" unique_id=1214689264]

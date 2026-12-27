@@ -228,6 +228,8 @@
 [ext_resource type="Texture2D" uid="uid://cq7jfacbplho8" path="res://assets/UI/game_menu/title_wind/frame_0118.png" id="225_eqddk"]
 [ext_resource type="Texture2D" uid="uid://cvq11e6hini11" path="res://assets/UI/game_menu/title_wind/frame_0119.png" id="226_lkgbb"]
 [ext_resource type="Texture2D" uid="uid://c3mvwehi8mlfx" path="res://assets/UI/game_menu/title_wind/frame_0120.png" id="227_m46tb"]
+[ext_resource type="FontFile" uid="uid://dc04v0tmqpwnb" path="res://assets/fonts/MiniCard.ttf" id="229_3nt2r"]
+[ext_resource type="FontFile" uid="uid://cenjex7vgcjv1" path="res://assets/fonts/MiniSerif.ttf" id="229_av4k5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_neqau"]
 animations = [{
@@ -957,15 +959,21 @@ offset_left = 456.0
 offset_top = 380.0
 offset_right = 696.0
 offset_bottom = 474.0
+theme_override_constants/separation = 14
 
 [node name="PlayButton" type="Button" parent="MainButtons" unique_id=2094559851]
-custom_minimum_size = Vector2(240, 45)
+custom_minimum_size = Vector2(240, 46)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("229_av4k5")
+theme_override_font_sizes/font_size = 22
 text = "PLAY"
 
 [node name="QuitButton" type="Button" parent="MainButtons" unique_id=909874250]
 custom_minimum_size = Vector2(240, 45)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("229_av4k5")
+theme_override_font_sizes/font_size = 22
 text = "QUIT"
 
 [node name="ModeButtons" type="VBoxContainer" parent="." unique_id=433848232]
@@ -975,31 +983,38 @@ offset_left = 456.0
 offset_top = 350.0
 offset_right = 696.0
 offset_bottom = 545.0
+theme_override_constants/separation = 12
 
 [node name="ModeLabel" type="Label" parent="ModeButtons" unique_id=2045168111]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("229_3nt2r")
+theme_override_font_sizes/font_size = 22
 text = "SELECT MODE"
 horizontal_alignment = 1
 
 [node name="QuickButton" type="Button" parent="ModeButtons" unique_id=263584449]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
-text = "QUICK (10 MIN)"
+theme_override_fonts/font = ExtResource("229_av4k5")
+text = "RUSH (10 MIN)"
 
 [node name="StandardButton" type="Button" parent="ModeButtons" unique_id=325926389]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
-text = "STANDARD (20 MIN)"
+theme_override_fonts/font = ExtResource("229_av4k5")
+text = "TRIAL (20 MIN)"
 
 [node name="EndlessButton" type="Button" parent="ModeButtons" unique_id=762104880]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
-text = "ENDLESS"
+theme_override_fonts/font = ExtResource("229_av4k5")
+text = "BOUNDLESS"
 
 [node name="BackButton" type="Button" parent="ModeButtons" unique_id=1451362013]
 custom_minimum_size = Vector2(240, 36)
 layout_mode = 2
-text = "BACK"
+theme_override_fonts/font = ExtResource("229_av4k5")
+text = "RETURN"
 
 [connection signal="animation_finished" from="TitleLogo" to="." method="_on_title_logo_animation_finished"]
 [connection signal="pressed" from="MainButtons/PlayButton" to="." method="_on_play_button_pressed"]

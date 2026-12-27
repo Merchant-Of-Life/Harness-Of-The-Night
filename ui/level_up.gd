@@ -9,6 +9,7 @@ var current_choices: Array[Dictionary] = []
 	$CenterContainer/MainVBox/CardsHBox/Card3
 ]
 @onready var delay_timer: Timer = $InputDelayTimer
+@onready var level_up_sfx: AudioStreamPlayer = $LevelUpSfx
 
 func _ready() -> void:
 	visible = false
@@ -18,8 +19,9 @@ func _ready() -> void:
 	for i in range(card_buttons.size()):
 		card_buttons[i].pressed.connect(_on_card_pressed.bind(i))
 	delay_timer.timeout.connect(_on_delay_timer_timeout)
-	
+
 func open_level_up() -> void:
+	level_up_sfx.play()
 	var owned_skills: Dictionary = {}
 	if player != null:
 		owned_skills = player.owned_skills
@@ -38,6 +40,7 @@ func open_level_up() -> void:
 				button.get_node("VBoxContainer/TitleLabel").text = skill["name"]
 			else:
 				button.get_node("VBoxContainer/TitleLabel").text = skill["name"] + " (Lv. " + str(current_rank + 1) + ")"
+			button.get_node("VBoxContainer/BranchLabel").text = skill["branch"]
 			button.get_node("VBoxContainer/DescLabel").text = skill["desc"]
 			button.visible = true
 			button.disabled = true

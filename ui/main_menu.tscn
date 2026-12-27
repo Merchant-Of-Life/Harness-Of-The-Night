@@ -229,7 +229,11 @@
 [ext_resource type="Texture2D" uid="uid://cvq11e6hini11" path="res://assets/UI/game_menu/title_wind/frame_0119.png" id="226_lkgbb"]
 [ext_resource type="Texture2D" uid="uid://c3mvwehi8mlfx" path="res://assets/UI/game_menu/title_wind/frame_0120.png" id="227_m46tb"]
 [ext_resource type="FontFile" uid="uid://dc04v0tmqpwnb" path="res://assets/fonts/MiniCard.ttf" id="229_3nt2r"]
+[ext_resource type="Theme" uid="uid://beyh8q6gy3qp4" path="res://ui/funny_colors.tres" id="229_064dp"]
 [ext_resource type="FontFile" uid="uid://cenjex7vgcjv1" path="res://assets/fonts/MiniSerif.ttf" id="229_av4k5"]
+[ext_resource type="AudioStream" uid="uid://en0vtap8kmqx" path="res://assets/audio/sfx/hover_08.ogg" id="232_ublex"]
+[ext_resource type="AudioStream" uid="uid://b2hnli7c2ii2m" path="res://assets/audio/sfx/confirm_12.ogg" id="233_a37ds"]
+[ext_resource type="AudioStream" uid="uid://bolk7id0xb74e" path="res://assets/audio/sfx/cancel_10.ogg" id="234_jdhbu"]
 
 [sub_resource type="Gradient" id="Gradient_av4k5"]
 offsets = PackedFloat32Array(0, 0.49283668, 1)
@@ -940,76 +944,6 @@ animations = [{
 "speed": 34.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_av4k5"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j41ni"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a37ds"]
-content_margin_left = 28.0
-content_margin_top = 10.0
-content_margin_right = 28.0
-content_margin_bottom = 10.0
-bg_color = Color(0.56078434, 0.20392157, 0.22352941, 0.14901961)
-border_width_left = 3
-border_width_bottom = 3
-border_color = Color(0.56078434, 0.20392157, 0.22352941, 1)
-shadow_color = Color(0.56078434, 0.20392157, 0.22352941, 0.21568628)
-shadow_size = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_064dp"]
-content_margin_left = 28.0
-content_margin_top = 10.0
-content_margin_right = 28.0
-content_margin_bottom = 10.0
-bg_color = Color(0.050980393, 0.043137256, 0.05490196, 0)
-border_width_bottom = 1
-border_color = Color(0.4862745, 0.42745098, 0.4392157, 0.43137255)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jdhbu"]
-content_margin_left = 28.0
-content_margin_top = 10.0
-content_margin_right = 28.0
-content_margin_bottom = 10.0
-bg_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
-border_width_left = 3
-border_width_bottom = 2
-
-[sub_resource type="Theme" id="Theme_m7kau"]
-Button/colors/font_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
-Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
-Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
-Button/colors/font_hover_color = Color(0.9098039, 0.8784314, 0.84705883, 1)
-Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-Button/colors/font_outline_color = Color(0.050980393, 0.043137256, 0.05490196, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
-Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
-Button/colors/icon_focus_color = Color(1, 1, 1, 1)
-Button/colors/icon_hover_color = Color(1, 1, 1, 1)
-Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
-Button/colors/icon_normal_color = Color(1, 1, 1, 1)
-Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
-Button/constants/align_to_largest_stylebox = 0
-Button/constants/h_separation = 4
-Button/constants/icon_max_width = 0
-Button/constants/outline_size = 4
-Button/font_sizes/font_size = 22
-Button/fonts/font = ExtResource("229_av4k5")
-Button/styles/disabled = SubResource("StyleBoxFlat_av4k5")
-Button/styles/focus = SubResource("StyleBoxEmpty_j41ni")
-Button/styles/hover = SubResource("StyleBoxFlat_a37ds")
-Button/styles/normal = SubResource("StyleBoxFlat_064dp")
-Button/styles/pressed = SubResource("StyleBoxFlat_jdhbu")
-
 [node name="MainMenu" type="Control" unique_id=1080666582]
 layout_mode = 3
 anchors_preset = 15
@@ -1058,7 +992,7 @@ theme_override_constants/separation = 14
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme = SubResource("Theme_m7kau")
+theme = ExtResource("229_064dp")
 theme_override_fonts/font = ExtResource("229_av4k5")
 theme_override_font_sizes/font_size = 22
 text = "PLAY"
@@ -1067,7 +1001,7 @@ text = "PLAY"
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme = SubResource("Theme_m7kau")
+theme = ExtResource("229_064dp")
 theme_override_fonts/font = ExtResource("229_av4k5")
 theme_override_font_sizes/font_size = 22
 text = "QUIT"
@@ -1092,7 +1026,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme = SubResource("Theme_m7kau")
+theme = ExtResource("229_064dp")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "RUSH (10 MIN)"
 
@@ -1100,7 +1034,7 @@ text = "RUSH (10 MIN)"
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme = SubResource("Theme_m7kau")
+theme = ExtResource("229_064dp")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "TRIAL (20 MIN)"
 
@@ -1108,7 +1042,7 @@ text = "TRIAL (20 MIN)"
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme = SubResource("Theme_m7kau")
+theme = ExtResource("229_064dp")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "BOUNDLESS"
 
@@ -1116,14 +1050,38 @@ text = "BOUNDLESS"
 custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme = SubResource("Theme_m7kau")
+theme = ExtResource("229_064dp")
 theme_override_fonts/font = ExtResource("229_av4k5")
 text = "RETURN"
 
+[node name="hoverSfx" type="AudioStreamPlayer" parent="." unique_id=650610153]
+stream = ExtResource("232_ublex")
+volume_db = -25.0
+
+[node name="confirmSfx" type="AudioStreamPlayer" parent="." unique_id=414408118]
+stream = ExtResource("233_a37ds")
+volume_db = -10.0
+
+[node name="cancelSfx" type="AudioStreamPlayer" parent="." unique_id=523884650]
+stream = ExtResource("234_jdhbu")
+volume_db = -4.0
+
 [connection signal="animation_finished" from="TitleLogo" to="." method="_on_title_logo_animation_finished"]
+[connection signal="mouse_entered" from="MainButtons/PlayButton" to="hoverSfx" method="play"]
 [connection signal="pressed" from="MainButtons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainButtons/PlayButton" to="confirmSfx" method="play"]
+[connection signal="mouse_entered" from="MainButtons/QuitButton" to="hoverSfx" method="play"]
 [connection signal="pressed" from="MainButtons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MainButtons/QuitButton" to="cancelSfx" method="play"]
+[connection signal="mouse_entered" from="ModeButtons/QuickButton" to="hoverSfx" method="play"]
 [connection signal="pressed" from="ModeButtons/QuickButton" to="." method="_on_quick_button_pressed"]
+[connection signal="pressed" from="ModeButtons/QuickButton" to="confirmSfx" method="play"]
+[connection signal="mouse_entered" from="ModeButtons/StandardButton" to="hoverSfx" method="play"]
 [connection signal="pressed" from="ModeButtons/StandardButton" to="." method="_on_standard_button_pressed"]
+[connection signal="pressed" from="ModeButtons/StandardButton" to="confirmSfx" method="play"]
+[connection signal="mouse_entered" from="ModeButtons/EndlessButton" to="hoverSfx" method="play"]
 [connection signal="pressed" from="ModeButtons/EndlessButton" to="." method="_on_endless_button_pressed"]
+[connection signal="pressed" from="ModeButtons/EndlessButton" to="confirmSfx" method="play"]
+[connection signal="mouse_entered" from="ModeButtons/BackButton" to="hoverSfx" method="play"]
 [connection signal="pressed" from="ModeButtons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="ModeButtons/BackButton" to="cancelSfx" method="play"]

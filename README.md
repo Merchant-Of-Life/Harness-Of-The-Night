@@ -52,7 +52,7 @@ res://
 - [x] Dark night arena, infinite graveyard, Huntress movement/dash, iframes & 360° grimoire
 - [x] Animated title menu, Quick / Standard / Endless modes, HUD, Pause, Game Over & Victory
 - [x] Soul Shards, `"Choose Your Light"` level-up cards, Bats, Reapers & 23-skill trade-off pool
-- [ ] **Build Cap & Fusions:** 6-slot skill cap, subskills, and combo fusions
+- [x] **Build Cap & Fusions:** 6-slot skill cap, ~subskills, and combo fusions~
 - [ ] **Boss Arenas & Enemies:** More ground enemies and timed lockdown boss fights (`5:00` & `7:00` in Quick)
 - [ ] **Character & Weapon Select:** Redraw the Main Player and The Book
 - [ ] **Redraw the whole game:** pain and suffering from redrawing the whole game

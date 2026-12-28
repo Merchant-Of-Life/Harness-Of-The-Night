@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://78028dvid5ui" path="res://assets/enemy/Reaper/reaper attack.png" id="2_mgqsx"]
 [ext_resource type="Texture2D" uid="uid://bucicoxwdce15" path="res://assets/enemy/Reaper/reaperdeath.png" id="3_2gvjm"]
 [ext_resource type="Texture2D" uid="uid://mn5d0m1nmwak" path="res://assets/enemy/Reaper/reaper idle.png" id="4_o6vbn"]
+[ext_resource type="AudioStream" uid="uid://covnv1yokddc1" path="res://assets/audio/sfx/sniper-enemies-shooting.ogg" id="5_mgqsx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iaock"]
 atlas = ExtResource("2_mgqsx")
@@ -144,6 +145,11 @@ shape = SubResource("CapsuleShape2D_ko505")
 [node name="AttackCooldownTimer" type="Timer" parent="." unique_id=793492422]
 wait_time = 3.1999999999999997
 one_shot = true
+
+[node name="reaperCastsfx" type="AudioStreamPlayer" parent="." unique_id=1875749289]
+stream = ExtResource("5_mgqsx")
+volume_db = -15.0
+max_polyphony = 2
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="AttackCooldownTimer" to="." method="_on_attack_cooldown_timer_timeout"]

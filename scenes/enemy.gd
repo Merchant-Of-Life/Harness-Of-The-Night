@@ -81,6 +81,8 @@ func take_damage(amount: float) -> void:
 	hp -= amount * curse_multiplier
 	if hp <= 0.0:
 		die()
+	if player != null and player.has_method("play_spell_hit"):
+		player.play_spell_hit()
 		
 func die() -> void:
 	is_dead = true

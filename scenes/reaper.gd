@@ -9,6 +9,7 @@ var has_fired: bool = false
 var can_attack: bool = true
 
 @onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
+@onready var cast_sfx: AudioStreamPlayer = $reaperCastsfx
 
 func _init() -> void:
 	max_hp = 20.0
@@ -52,6 +53,8 @@ func start_attack() -> void:
 	has_fired = false
 	can_attack = false
 	animated_sprite.play("attack")
+	cast_sfx.pitch_scale = randf_range(0.92, 1.08)
+	cast_sfx.play()
 	
 func shoot_projectile(direction: Vector2) -> void:
 	var projectile := PROJECTILE_SCENE.instantiate()

@@ -86,6 +86,7 @@ var current_charges: int = 6
 @onready var reload_sfx: AudioStreamPlayer = $reloadSfx
 @onready var player_hit_sfx: AudioStreamPlayer = $playerHitSfx
 @onready var fireball_cast: AudioStreamPlayer = $cast
+@onready var spell_hit_sfx: AudioStreamPlayer = $spellHitSfx
 
 func _ready() -> void:
 	hp = max_hp
@@ -117,6 +118,7 @@ func _physics_process(delta: float) -> void:
 	
 func start_dash(direction: Vector2) -> void:
 	dash_sfx.play()
+	dash_sfx.pitch_scale = randf_range(0.95, 1.05)
 	is_dashing = true
 	can_dash = false
 	dash_direction = direction
@@ -224,6 +226,7 @@ func update_animation(direction: Vector2) -> void:
 		
 func fire_projectile() -> void:
 	fireball_cast.play()
+	fireball_cast.pitch_scale = randf_range(0.95, 1.05)
 	current_charges -= 1
 	var is_crescendo_shot: bool = has_crescendo and current_charges == 0
 	ammo_changed.emit(current_charges, max_charges, is_charging)
@@ -384,7 +387,6 @@ func reduce_max_charges(amount: int) -> void:
 		ammo_changed.emit(current_charges, max_charges, is_charging)
 		
 func take_damage(amount: int) -> void:
-	player_hit_sfx.play()
 	if is_invulnerable or is_dead:
 		return
 	if dodge_chance > 0.0 and randf() < dodge_chance:
@@ -393,6 +395,7 @@ func take_damage(amount: int) -> void:
 		blood_barriers -= 1
 		return
 	hp = max(0, hp - amount)
+	player_hit_sfx.play()
 	hp_changed.emit(hp, max_hp)
 	if has_sanguine_retaliation:
 		trigger_shockwave(180.0, 25.0 * float(sanguine_retaliation_ranks), 360.0)
@@ -439,6 +442,7 @@ func _on_cooldown_timer_timeout() -> void:
 	can_dash = true
 	
 func _on_recharge_timer_timeout() -> void:
+	reload_sfx.stop()
 	current_charges = max_charges
 	is_charging = false
 	book_sprite.play("open")
@@ -460,3 +464,7 @@ func _on_iframes_timeout() -> void:
 func _on_death_timer_timeout() -> void:
 	if get_parent().has_method("show_game_over"):
 		get_parent().show_game_over()
+		
+func play_spell_hit() -> void:
+	spell_hit_sfx.pitch_scale = randf_range(0.92, 1.08)
+	spell_hit_sfx.play()

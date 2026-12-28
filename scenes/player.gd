@@ -82,6 +82,10 @@ var current_charges: int = 6
 @onready var iframes_timer: Timer = $Iframes
 @onready var hit_flash_timer: Timer = $HitFlashTimer
 @onready var death_timer: Timer = $DeathTimer
+@onready var dash_sfx: AudioStreamPlayer = $dashSfx
+@onready var reload_sfx: AudioStreamPlayer = $reloadSfx
+@onready var player_hit_sfx: AudioStreamPlayer = $playerHitSfx
+@onready var fireball_cast: AudioStreamPlayer = $cast
 
 func _ready() -> void:
 	hp = max_hp
@@ -112,6 +116,7 @@ func _physics_process(delta: float) -> void:
 	update_animation(direction)
 	
 func start_dash(direction: Vector2) -> void:
+	dash_sfx.play()
 	is_dashing = true
 	can_dash = false
 	dash_direction = direction
@@ -218,6 +223,7 @@ func update_animation(direction: Vector2) -> void:
 		animated_sprite.play("idle")
 		
 func fire_projectile() -> void:
+	fireball_cast.play()
 	current_charges -= 1
 	var is_crescendo_shot: bool = has_crescendo and current_charges == 0
 	ammo_changed.emit(current_charges, max_charges, is_charging)
@@ -258,6 +264,7 @@ func calculate_shot_damage() -> float:
 	return final_damage
 	
 func start_recharge() -> void:
+	reload_sfx.play()
 	is_charging = true
 	ammo_changed.emit(current_charges, max_charges, is_charging)
 	book_sprite.play_backwards("open")
@@ -377,6 +384,7 @@ func reduce_max_charges(amount: int) -> void:
 		ammo_changed.emit(current_charges, max_charges, is_charging)
 		
 func take_damage(amount: int) -> void:
+	player_hit_sfx.play()
 	if is_invulnerable or is_dead:
 		return
 	if dodge_chance > 0.0 and randf() < dodge_chance:

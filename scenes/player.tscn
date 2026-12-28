@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://cra6f0tmc01ob" path="res://assets/player/1 - Idle.png" id="5_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://bww3ndskejdhc" path="res://assets/player/2 - Run.png" id="6_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://boif23ibrqvcs" path="res://assets/weapons/book/bookt.png" id="7_fjrip"]
+[ext_resource type="AudioStream" uid="uid://c3mwrgr62q4gu" path="res://assets/audio/sfx/dash.wav" id="8_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://dfjf6wiuap52w" path="res://assets/audio/sfx/book_recharge.wav" id="9_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://bat5sjaq0omec" path="res://assets/audio/sfx/heart.break.wav" id="11_f1ej7"]
+[ext_resource type="AudioStream" uid="uid://cqnrmgmmqvjs" path="res://assets/audio/sfx/fireball-cast.wav" id="12_3v2ag"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
 atlas = ExtResource("3_fjrip")
@@ -404,6 +408,21 @@ sprite_frames = SubResource("SpriteFrames_ko505")
 animation = &"open"
 frame = 4
 frame_progress = 1.0
+
+[node name="dashSfx" type="AudioStreamPlayer" parent="." unique_id=1067764665]
+stream = ExtResource("8_d2wvv")
+
+[node name="reloadSfx" type="AudioStreamPlayer" parent="." unique_id=755206304]
+stream = ExtResource("9_3v2ag")
+volume_db = -24.331
+
+[node name="playerHitSfx" type="AudioStreamPlayer" parent="." unique_id=980772843]
+stream = ExtResource("11_f1ej7")
+volume_db = -10.0
+
+[node name="cast" type="AudioStreamPlayer" parent="." unique_id=667289049]
+stream = ExtResource("12_3v2ag")
+volume_db = -20.0
 
 [connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="CooldownTimer" to="." method="_on_cooldown_timer_timeout"]

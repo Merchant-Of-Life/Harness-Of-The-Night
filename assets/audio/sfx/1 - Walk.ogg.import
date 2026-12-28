@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c5dpb3kegp26i"
+path="res://.godot/imported/1 - Walk.ogg-0d1341da4daf1e6eb723cb668b960aad.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/sfx/1 - Walk.ogg"
+dest_files=["res://.godot/imported/1 - Walk.ogg-0d1341da4daf1e6eb723cb668b960aad.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

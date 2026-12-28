@@ -7,7 +7,7 @@ A 2D top-down wave survival game built in **Godot 4.7.2** (GDScript, Compatibili
 
 | Title Screen | In-Game | Game Over |
 | :---: | :---: | :---: |
-| <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/64543689-87c7-427e-8e33-21c3e2c3db56" /> | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d45649fe-6ab5-4669-b430-dd6e3ff4233a" /> | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f83375d3-a164-4486-a686-a1d583a31c92" /> |
+| <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ff5779af-26a3-4fa4-8425-f97a4fcb1111" /> | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/38e052ea-3c42-4ad3-afda-f60d65b46438" /> | <img width="1920" height="1080" alt="image"  src="https://github.com/user-attachments/assets/c90428a5-571d-4127-aa09-dcda61aa1ba1" /> |
 
 ## Controls
 

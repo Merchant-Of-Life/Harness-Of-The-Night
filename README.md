@@ -60,5 +60,5 @@ res://
 - [ ] **Add Chests:** Treasure chests that either eat you or give you souls
 - [ ] **Add achievements:** I got no idea yet what achievements to make
 - [ ] **Story?:** I guess the Player get isekai'd from the real world
-- [ ] **Polish & Audio:** Spell particles, enemy hit flashes, screen shake, SFX, and music
+- [x] **~Polish~& Audio:** ~Spell particles, enemy hit flashes, screen shake~, SFX, ~and music~
 - [ ] **Desktop Exports:** Linux and Windows builds alongside HTML5
